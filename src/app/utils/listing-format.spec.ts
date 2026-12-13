@@ -13,4 +13,8 @@ describe('listing formatting', () => {
   it('formats a surface in square metres', () => {
     expect(formatSurface(125)).toBe('125 m²');
   });
+
+  it('formats a large surface with the French thousands separator', () => {
+    expect(formatSurface(1_250)).toBe('1 250 m²');
+  });
 });
