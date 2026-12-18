@@ -25,4 +25,14 @@ describe('RecentlyViewedService', () => {
 
     expect(service.recentlyViewedIds()).toEqual([8, 7, 6, 5, 4, 3]);
   });
+
+  it('ignore les identifiants non finis', () => {
+    const service = TestBed.inject(RecentlyViewedService);
+
+    service.record(Number.NaN);
+    service.record(Number.POSITIVE_INFINITY);
+
+    expect(service.recentlyViewedIds()).toEqual([]);
+    expect(localStorage.getItem('real-estate-finder:recently-viewed')).toBeNull();
+  });
 });
